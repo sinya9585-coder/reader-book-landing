@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたの一冊　作成AIパートナー</title>
+<meta name="description" content="対話するだけで、あなただけの一冊ができあがる。本を読んでくださった方へのご案内ページです。">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #efe7d6;
+    --paper-deep: #e3d7ba;
+    --card: #f6f1e4;
+    --ink: #2b2620;
+    --ink-soft: #675c4b;
+    --line: #d6c9a4;
+    --indigo: #22415c;
+    --indigo-deep: #16303f;
+    --indigo-tint: #dde6ea;
+    --brass: #a3762c;
+    --focus: #22415c;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .display {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    text-wrap: balance;
+  }
+
+  a { color: var(--indigo); }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    padding: 88px 0 72px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.28em;
+    color: var(--brass);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: rise 0.7s ease-out 0.05s forwards;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.7rem, 4.4vw, 2.5rem);
+    line-height: 1.55;
+    font-weight: 600;
+    margin: 0 0 28px;
+    opacity: 0;
+    animation: rise 0.8s ease-out 0.18s forwards;
+  }
+
+  .hero p.lead {
+    font-size: 1.02rem;
+    color: var(--ink-soft);
+    max-width: 30em;
+    margin: 0 auto 44px;
+    opacity: 0;
+    animation: rise 0.8s ease-out 0.32s forwards;
+  }
+
+  .hero p.asset-note {
+    font-size: 0.96rem;
+    color: var(--indigo);
+    font-weight: 600;
+    max-width: 28em;
+    margin: 0 auto 8px;
+    opacity: 0;
+    animation: rise 0.8s ease-out 0.4s forwards;
+  }
+
+  .hero p.disclaimer {
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+    margin: 0 0 40px;
+    opacity: 0;
+    animation: rise 0.8s ease-out 0.46s forwards;
+  }
+
+  .motif {
+    width: 148px;
+    height: auto;
+    margin: 0 auto 40px;
+    display: block;
+    opacity: 0;
+    animation: rise 0.9s ease-out 0s forwards;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eyebrow, .hero h1, .hero p.lead, .hero p.asset-note, .hero p.disclaimer, .motif {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- CTA button ---------- */
+
+  .cta {
+    display: inline-block;
+    background: var(--indigo);
+    color: var(--paper);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    padding: 17px 44px;
+    border-radius: 3px;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .cta:hover { background: var(--indigo-deep); transform: translateY(-1px); }
+
+  .cta-note {
+    margin: 16px 0 0;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Section rhythm ---------- */
+
+  section { padding: 64px 0; }
+
+  .rule {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 0;
+  }
+
+  .section-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.24em;
+    color: var(--brass);
+    margin: 0 0 14px;
+  }
+
+  .section-title {
+    font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+    font-weight: 600;
+    margin: 0 0 40px;
+  }
+
+  /* ---------- Steps ---------- */
+
+  .steps {
+    display: grid;
+    gap: 34px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 18px;
+  }
+
+  .step-num {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    font-size: 1.5rem;
+    color: var(--brass);
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step h3 {
+    margin: 0 0 8px;
+    font-size: 1.04rem;
+    font-weight: 600;
+  }
+
+  .step p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+  }
+
+  /* ---------- Notes card ---------- */
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 32px 30px;
+  }
+
+  .card h2.section-title { margin-bottom: 24px; }
+
+  .notes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 18px;
+  }
+
+  .notes li {
+    display: grid;
+    grid-template-columns: 1.1em 1fr;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .notes li::before {
+    content: "・";
+    color: var(--brass);
+  }
+
+  .notes strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ---------- Closing CTA ---------- */
+
+  .closing {
+    text-align: center;
+    padding: 72px 0 96px;
+  }
+
+  .closing h2 {
+    font-size: clamp(1.2rem, 2.8vw, 1.5rem);
+    font-weight: 600;
+    margin: 0 0 36px;
+  }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    padding: 32px 0 48px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  footer p { margin: 0 0 8px; max-width: 34em; margin-inline: auto; }
+
+  @media (max-width: 480px) {
+    .hero { padding: 64px 0 56px; }
+    section { padding: 48px 0; }
+    .card { padding: 26px 22px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="hero">
+      <svg class="motif" viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="開いた本から言葉が広がるモチーフ">
+        <path d="M80 20 C 80 14, 66 10, 50 10 C 34 10, 22 13, 22 18 L 22 84 C 22 79, 34 76, 50 76 C 66 76, 80 80, 80 86 Z" stroke="var(--indigo)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M80 20 C 80 14, 94 10, 110 10 C 126 10, 138 13, 138 18 L 138 84 C 138 79, 126 76, 110 76 C 94 76, 80 80, 80 86 Z" stroke="var(--indigo)" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="80" y1="24" x2="80" y2="86" stroke="var(--line)" stroke-width="1.5"/>
+        <line x1="32" y1="30" x2="70" y2="27" stroke="var(--ink-soft)" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
+        <line x1="32" y1="42" x2="70" y2="40" stroke="var(--ink-soft)" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
+        <line x1="32" y1="54" x2="62" y2="53" stroke="var(--ink-soft)" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
+        <path d="M96 30 C 108 26, 122 32, 130 24" stroke="var(--brass)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M96 44 C 110 46, 118 38, 132 42" stroke="var(--brass)" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+        <path d="M96 58 C 106 56, 116 60, 126 55" stroke="var(--brass)" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+      </svg>
+
+      <p class="eyebrow">本を読んでくださった、あなたへ</p>
+      <h1 class="display">対話するだけで、<br>あなたの一冊ができあがる。</h1>
+      <p class="lead">テーマは自由。AIパートナーと話しながら、5章・15,000字ほどの「自分だけの本」を書き上げてみませんか。難しい操作は、ひとつもありません。</p>
+
+      <p class="asset-note">あなたの電子書籍は、印税収入を生む資産になる可能性があります。</p>
+      <p class="disclaimer">※収入を保証するものではありません。</p>
+
+      <a class="cta" href="https://forms.gle/8kYh3bGsHYWRJK5S7">無料で特典を受け取る</a>
+      <p class="cta-note">下のご案内を読んでから、専用フォームにお進みください。</p>
+    </div>
+
+    <hr class="rule">
+
+    <section>
+      <p class="section-eyebrow">使い方</p>
+      <h2 class="section-title display">3つのステップだけです。</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">一</span>
+          <div>
+            <h3>テーマを話す</h3>
+            <p>書いてみたいテーマを、思いつくままに話してください。まだ何も決まっていなくても、一緒に考えていきます。</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">二</span>
+          <div>
+            <h3>一緒に組み立てる</h3>
+            <p>話した内容をもとに、AIパートナーが5章ほどの構成を提案します。気になるところは、その場で直してもらえます。</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">三</span>
+          <div>
+            <h3>一章ずつ、仕上げる</h3>
+            <p>章ごとに「書いて」と伝えるだけで、本文が仕上がっていきます。読み返して直したいところも、遠慮なく伝えてください。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section>
+      <div class="card">
+        <p class="section-eyebrow">ご利用にあたって</p>
+        <h2 class="section-title">はじめる前に、少しだけ。</h2>
+        <ul class="notes">
+          <li><span><strong>ChatGPTのアカウント</strong>（無料で作成できます）が必要です。</span></li>
+          <li><span>本名やご住所など、<strong>他人に知られたくない情報</strong>の入力はお控えください。</span></li>
+          <li><span>無料プランでは、一定時間内に使えるメッセージ数に上限があります。返信が止まったときは、少し時間を置いてから<strong>「続けて」</strong>とお伝えください。</span></li>
+          <li><span>対話の内容には、AIによる<strong>創作</strong>が含まれます。発信・出版される際は、内容をご自身でご確認ください。</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="closing">
+      <h2 class="display">楽しみながら、あなただけの一冊を。</h2>
+      <a class="cta" href="https://forms.gle/8kYh3bGsHYWRJK5S7">無料で特典を受け取る</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>作成した文章はご自身で自由にお使いいただけます。出版など公式な形で発表される場合は、ご自身の言葉での加筆・編集をおすすめします。</p>
+  </footer>
+
+</body>
+</html>
